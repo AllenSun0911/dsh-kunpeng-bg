@@ -1,0 +1,4 @@
+- insert:
+    - id: dsh-input-bg
+      name: dsh-kunpeng-bg
+      config: {}
