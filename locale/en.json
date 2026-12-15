@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Beiming kun to peng",
+    "description": "Sets a 24-second WebGL particle animation — a kun swimming through indigo dusk, turning into a peng, then folding back into the kun — as the background of the whole conversation area (header, message stream and composer). The sidebar and lower panel become frosted glass that follows the animation's colour; the bottom band shows sea waves in the kun phase and mountain ridges in the peng phase, cross-fading with the animation. Rendered live with no network requests; requires WebGL 2, shows a still poster for first paint and unsupported devices, and holds the first frame when reduced motion is on. Turn the plugin off to restore the plain conversation panel.",
+    "detail": "docs/DETAIL.md"
+  }
+}
