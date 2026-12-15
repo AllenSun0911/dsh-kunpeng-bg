@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>北冥 · 鲲鹏渐变</title>
+<style>
+body{margin:0;background:#050812}
+canvas{display:block;width:100%;height:100vh;object-fit:cover;object-position:center;pointer-events:none}
+body.fit canvas{object-fit:contain}
+</style>
+<canvas width="2000" height="1600" aria-label="暮色中，鸟群在海上聚成鲲，乘风展开为鹏"></canvas>
+<script src="kun.js"></script>
+<script>
+try {
+ const canvas=document.querySelector('canvas');
+ const bg=mountKun(canvas,{manual:true});
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ let paused=reduce.matches, dark=true, sec=0, last=performance.now();
+ function draw(){bg.render(sec)}
+ function loop(now){
+ if(!paused&&!document.hidden&&now-last>=32.7){
+ sec=(sec+(now-last)/1000)%24;last=now;draw()
+ }
+ requestAnimationFrame(loop)
+ }
+ function resize(){
+ const scale=Math.min(1,Math.max(canvas.clientWidth/2000,canvas.clientHeight/1600)*devicePixelRatio);
+ const n=Math.max(80,Math.round(scale*400));canvas.width=n*5;canvas.height=n*4;draw()
+ }
+ document.addEventListener('visibilitychange',()=>last=performance.now());
+ addEventListener('resize',resize);
+ addEventListener('keydown',e=>{
+ if(e.code==='Space'){e.preventDefault();paused=!paused}
+ if(e.code==='KeyD'){dark=!dark;bg.setShade(+dark)}
+ if(e.code==='KeyF')document.body.classList.toggle('fit')
+ if(e.code==='Digit1')sec=0;
+ if(e.code==='Digit2')sec=8.625;
+ if(e.code==='Digit3')sec=13.75;
+ if(e.code==='Digit4')sec=20.47;
+ if(e.code==='ArrowRight')sec=(sec+1)%24;
+ if(e.code==='ArrowLeft')sec=(sec+23)%24;
+ last=performance.now();draw()
+ });
+ resize();requestAnimationFrame(loop)
+} catch(e){document.body.textContent='请使用支持 WebGL 2 的浏览器打开。';document.body.style.color='white';console.error(e)}
+</script></html>
