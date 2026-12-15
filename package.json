@@ -1,0 +1,55 @@
+{
+  "name": "dsh-kunpeng-bg",
+  "version": "1.0.0",
+  "description": "北冥 · 鲲鹏渐变 — a 24-second WebGL particle backdrop for the whole DSH conversation area, with ambient colour sync, frosted glass and phase-driven waves / mountains.",
+  "license": "MIT",
+  "type": "module",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "dsh",
+    "plugin",
+    "background",
+    "animation",
+    "webgl",
+    "particles",
+    "kunpeng"
+  ],
+  "engines": {
+    "dsh": ">=0.3.0-rc.2"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "poster-thumb.webp",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AllenSun0911/dsh-kunpeng-bg"
+  },
+  "homepage": "https://github.com/AllenSun0911/dsh-kunpeng-bg#readme"
+}
