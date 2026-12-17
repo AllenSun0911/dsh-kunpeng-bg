@@ -4,7 +4,7 @@
 
 ![北冥 · 鲲鹏渐变动效背景：鲸形相位底部是海浪，鹏形相位底部是山峰，侧栏与主区下半部为磨砂玻璃](docs/preview.webp)
 
-> **English:** a 24-second WebGL particle backdrop for the whole DeepSeek Harness conversation area — a kun swimming through indigo dusk turns into a peng and folds back. The sidebar and lower panel become frosted glass tinted by the animation's current colour, and the bottom band shows sea waves in the kun phase and mountain ridges in the peng phase. Install with `dsh plugin add dsh-kunpeng-bg` (DSH ≥ 0.3.0-rc.2, WebGL 2).
+> **English:** a 24-second WebGL particle backdrop for the whole DeepSeek Harness conversation area — a kun swimming through indigo dusk turns into a peng and folds back. The sidebar and lower panel become frosted glass tinted by the animation's current colour, and the bottom band shows sea waves in the kun phase and mountain ridges in the peng phase. Install it from the plugin market (search **鲲鹏** / **kunpeng**) or with `dsh plugin --profile <profile> add github:AllenSun0911/dsh-kunpeng-bg` (DSH ≥ 0.3.0-rc.2, WebGL 2).
 
 ## 功能
 
@@ -22,13 +22,14 @@
 ## 安装
 
 ```sh
-dsh plugin --profile <你使用的 profile> add dsh-kunpeng-bg
+dsh plugin --profile <你使用的 profile> add github:AllenSun0911/dsh-kunpeng-bg
 ```
 
-不带 `--profile` 时按 dsh 的默认 profile 处理；在 Desktop 里也可以在 **插件 → 已安装 → 添加插件** 里安装本包。启用后打开任意会话即可看到效果。
+在 Desktop 里直接到 **插件市场** 搜「鲲鹏」或「kunpeng」点 **安装** 也可以（目录条目里的安装命令同样是 GitHub 源）。不带 `--profile` 时按 dsh 的默认 profile 处理。启用后打开任意会话即可看到效果。
 
 - 需要 DSH **≥ 0.3.0-rc.2**（`engines.dsh` 已声明）与 WebGL 2。
-- 也可以从 GitHub 源码安装：`dsh plugin add github:<owner>/dsh-kunpeng-bg#<sha>`（包是纯 JS，无构建步骤）。
+- 本包未发布 npm，请用上面的 GitHub 源安装（包是纯 JS，无构建步骤）；要固定版本可加 `#<commit-sha>`。
+- **已安装 1.0.0 却没效果？** 那是 1.0.0 的客户端模块注册 id 写成了本地开发名 `@local/dsh-input-bg`，与包名 `dsh-kunpeng-bg` 不一致，DSH 加载器不会挂载它（重启也无效）。请更新/重装到 **1.0.1**：插件市场 → 已安装 → 更新，或 `dsh plugin remove dsh-kunpeng-bg` 后再 `add`；然后重启 DSH。
 
 ## 出现位置与关闭
 
@@ -54,3 +55,8 @@ dsh plugin --profile <你使用的 profile> add dsh-kunpeng-bg
 ## 许可
 
 MIT。`src/kunpeng/phoenix/kun.js` 及海报为随包提供的原创渲染器与画面；`icon.svg` / `assets/icon-180.png` 为其衍生图标。
+
+## 更新记录
+
+- **1.0.1**（2026-12-17）— 修复安装后不生效：`client.js` 里 `window.__ModuleLoader__.load({ id })` 的注册 id 已改为从 `package.json` 的 `name` 生成（`dsh-kunpeng-bg`），不再写死本地开发时的 `@local/dsh-input-bg`。DSH 的客户端模块加载器要求条目 id == 包名，否则报 `loaded without registering "dsh-kunpeng-bg" via __ModuleLoader__.load`，前端工厂永远不会被调用。同时把 README 的安装命令改为 GitHub 源（本包未上 npm）。
+- **1.0.0**（2026-12-15）— 首发：24 秒鲲鹏粒子主区背景 + 主色随动染色 + 毛玻璃侧栏/下部 + 山海（海浪/山脊）+ 静态海报回退。
