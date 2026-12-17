@@ -10,8 +10,12 @@
  * The renderer is copied verbatim from the supplied `kun.js` (build step);
  * only the mount/teardown wiring below is ours.
  */
+/* The registered module id MUST equal this package's name: the DSH client
+   module loader keys its factory table by the id passed here and treats any
+   other id as "loaded without registering <package>" (the client half then
+   never mounts). build.mjs fills this from package.json's `name`. */
 window.__ModuleLoader__.load({
-  id: '@local/dsh-input-bg',
+  id: "dsh-kunpeng-bg",
   factory(require) {
     'use strict'
 

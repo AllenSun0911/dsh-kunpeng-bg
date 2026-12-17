@@ -1,6 +1,6 @@
 {
   "name": "dsh-kunpeng-bg",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "北冥 · 鲲鹏渐变 — a 24-second WebGL particle backdrop for the whole DSH conversation area, with ambient colour sync, frosted glass and phase-driven waves / mountains.",
   "license": "MIT",
   "type": "module",
